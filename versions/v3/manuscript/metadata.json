@@ -1,0 +1,15 @@
+{
+  "id": "collins-sciriha-main-spectrum-double-cover",
+  "revision": 3,
+  "problem_ids": ["collins-sciriha-main-spectrum-double-cover"],
+  "topic": "Main eigenvalues of canonical double covers of finite simple graphs",
+  "title": "Collins and Sciriha's main-spectrum question for canonical double covers: A direct proof and a common relabelling",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We give a direct proof of the affirmative answer to Collins and Sciriha's main-spectrum question for isomorphic canonical double covers (arXiv:1906.05790v1, Question 5.8, p. 15; journal Question 16, p. 522), which already follows from Cvetković's 1978 divisor argument and Teranishi's 2001 equitable-quotient theorem. The proof duplicates and sums coordinates in the two layers. Under one relabelling of the base vertices, the projections of the all-ones vector onto corresponding eigenspaces also agree.",
+  "summary": "For finite simple graphs, the Lean declarations prove the mainness equivalence between the base and cover and between bases of isomorphic covers. Written proofs give the projection and weight identities, agreement of principal main eigenvectors under one relabelling, and recovery of weights from walk moments.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/cb5520f13afeec01583f5fb76b97f0e1d0cd7e34/D5/S3/Combinatorics/SpectralGraph/CollinsScirihaMainSpectrum.lean"
+}

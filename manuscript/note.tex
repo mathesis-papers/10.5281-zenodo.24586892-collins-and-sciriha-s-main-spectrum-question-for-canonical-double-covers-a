@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Collins and Sciriha's main-spectrum question for canonical double covers: A direct proof},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Spectral graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Collins and Sciriha's main-spectrum question for canonical double covers: A direct proof and a common relabelling}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a direct proof of the affirmative answer to Collins and Sciriha's main-spectrum question for isomorphic canonical double covers (arXiv:1906.05790v1, Question~5.8, p.~15; journal Question~16, p.~522), which already follows from Cvetkovi\'c's 1978 divisor argument and Teranishi's 2001 equitable-quotient theorem. The proof duplicates and sums coordinates in the two layers. Under one relabelling of the base vertices, the projections of the all-ones vector onto corresponding eigenspaces also agree.
+\end{abstract}
+
+\section{Main eigenvalues}
+
+For a finite simple undirected graph $G$, write $A=A_G$ for its real adjacency matrix. A real number $\lambda$ is \emph{main} if $Ax=\lambda x$ for some $x$ with $\mathbf{1}^{\mathsf T}x\ne0$, where $\mathbf{1}$ is the all-ones vector. The canonical double cover $\operatorname{CDC}(G)$ has vertices $(v,i)$ for $v\in V(G)$ and $i\in\{0,1\}$, with $(u,i)$ adjacent to $(v,j)$ exactly when $u$ is adjacent to $v$ and $i\ne j$. With the vertices ordered by layer, its adjacency matrix $B$ acts by $B(x,y)=(Ay,Ax)$.
+
+The two-vertex fibers of the cover form an equitable partition: for any two fibers, both vertices in the first have the same number of neighbors in the second. That number is the corresponding adjacency entry of $G$. Thus the equitable quotient is $A$, and Teranishi's theorem \cite{teranishi} gives the answer to Collins and Sciriha's question \cite{preprint,journal}; see the proof of the general theorem in \cite[Lemma~3]{yanwang}. The following proof uses the two layers explicitly.
+
+\begin{theorem}\label{thm:main}
+For every finite simple undirected graph $G$, the main eigenvalues of $G$ and $\operatorname{CDC}(G)$ coincide. In particular, finite simple graphs with isomorphic canonical double covers have the same main eigenvalues.
+\end{theorem}
+
+\begin{proof}
+If $Ax=\lambda x$ and $\mathbf{1}^{\mathsf T}x\ne0$, then $B(x,x)=\lambda(x,x)$ and the sum of the coordinates of $(x,x)$ is $2\mathbf{1}^{\mathsf T}x\ne0$. Conversely, if $B(x,y)=\lambda(x,y)$, then $Ay=\lambda x$ and $Ax=\lambda y$, so $A(x+y)=\lambda(x+y)$. If $(x,y)$ has nonzero coordinate sum, then so does $x+y$. Thus mainness is equivalent on the base and the cover at each real $\lambda$, including zero. An isomorphism of covers reindexes eigenvectors without changing their coordinate sums; it need not respect the layers. The empty graph has no main eigenvalues, since its coordinate sums are all zero.
+\end{proof}
+
+\section{Spectral weights and principal main eigenvectors}
+
+For any real $\lambda$, let $P_\lambda(A)$ be the orthogonal projector onto $\ker(A-\lambda I)$. Write $p_G(\lambda)=P_\lambda(A)\mathbf{1}$ and $w_G(\lambda)=\|p_G(\lambda)\|^2$. The nonzero vectors $p_G(\lambda)$ are the \emph{principal main eigenvectors}, and they span the main eigenspace. The weight is positive exactly when $\lambda$ is main: $\mathbf{1}$ is orthogonal to the $\lambda$-eigenspace exactly when its projection is zero.
+
+\begin{corollary}\label{cor:weights}
+For every finite simple graph $G$ and real $\lambda$,
+\[
+ p_{\operatorname{CDC}(G)}(\lambda)=(p_G(\lambda),p_G(\lambda)),
+ \qquad w_{\operatorname{CDC}(G)}(\lambda)=2w_G(\lambda).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the isometry $Tx=(x,x)/\sqrt{2}$. Its image is the symmetric layer subspace, and its orthogonal complement consists of vectors $(y,-y)$. Both subspaces are invariant under $B$, and $BT=TA$. Thus the $\lambda$-eigenspace of $B$ splits into the image of the $\lambda$-eigenspace of $A$ under $T$ and a subspace of the orthogonal complement. The cover's all-ones vector is $\sqrt{2}\,T\mathbf{1}$, so its projection onto the cover eigenspace is $\sqrt{2}\,Tp_G(\lambda)$. Taking squared norms gives the weight identity.
+\end{proof}
+
+\begin{corollary}\label{cor:profiles}
+If $\operatorname{CDC}(G)\cong\operatorname{CDC}(H)$, there is a vertex bijection between $G$ and $H$ under which $p_G(\lambda)$ and $p_H(\lambda)$ agree for every real $\lambda$. In particular the weights, main eigenspaces and the restrictions of the adjacency matrices to those main eigenspaces agree under one common relabelling.
+\end{corollary}
+
+\begin{proof}
+Index the vectors by the common set $S$ of main eigenvalues from Theorem~\ref{thm:main}. At each base vertex $v$ take the tuple $(p_G(\lambda)_v)_{\lambda\in S}$. By Corollary~\ref{cor:weights}, each tuple occurs twice as often on the cover as on the base. The cover isomorphism reindexes all the projections simultaneously: its permutation matrix carries each eigenspace and the all-ones vector to their counterparts. Hence the two covers have the same multiset of tuples. Dividing each multiplicity by two gives equal multisets on the bases, and matching equal tuples gives the desired bijection. The adjacency restrictions agree since each $p_G(\lambda)$ and its counterpart span a line on which adjacency acts by $\lambda$.
+\end{proof}
+
+This gives the implication to principal main eigenvectors in the hierarchy of \cite[Figure~5]{preprint} and \cite[Figure~7]{journal}. The matching uses just the tuples, not a matching of the layer pairs by the given cover isomorphism. It does not imply that the base graphs are cospectral. In the posing paper's example $C_6$ and $K_3\sqcup K_3$ \cite[Figure~1]{preprint}, the covers are both two disjoint copies of $C_6$, but only $C_6$ has adjacency eigenvalue $-2$: its alternating vector has eigenvalue $-2$, whereas each $K_3$ has only $2$ and $-1$.
+
+\section{The walk-matrix route}
+
+The $k$-walk matrix has columns $A^j\mathbf{1}$ for $0\le j<k$. Theorem~3.3 of \cite{preprint} and Theorem~2 of \cite{journal} already give equality of these matrices up to vertex relabelling for each $k$ when the covers are isomorphic. A single relabelling for all lengths follows from Corollary~\ref{cor:profiles} by the expansion $A^j\mathbf{1}=\sum_{\lambda} \lambda^j p_G(\lambda)$, with $\lambda^0=1$ also when $\lambda=0$.
+
+The programme abstract for Collins's 2023 talk \cite[p.~3]{collinstalk} also lists the total number of walks of every length as an invariant of the canonical double cover. This suffices for equality of main spectra by the moment argument below.
+
+Conversely, equal total walk counts for all lengths determine the weights and answer the posed question via those earlier theorems. Indeed, $\mathbf{1}^{\mathsf T}A^j\mathbf{1}=\sum_\lambda w_G(\lambda)\lambda^j$. If two finitely supported weighted spectra give the same counts, their difference has its first $r$ moments zero, where $r$ is the size of the union of their supports. For $r>0$ the Vandermonde matrix on those $r$ distinct eigenvalues is invertible, so all differences vanish; for $r=0$ there is nothing to compare. The same inversion coordinate by coordinate recovers all $p_G(\lambda)$ from the full walk sequence; compare \cite[Section~4]{liusiemons} for reconstruction from initial columns.
+
+The same conclusion follows from Cvetkovi\'c's earlier divisor argument \cite[p.~35, Eq.~(9) and proof of Theorem~3]{cvetkovic}. In that argument the cover's total walk counts are the rooted counts in the divisor weighted by the fiber sizes. For the canonical double cover the divisor is the base and all fiber sizes are two. Multiplying every count by two preserves the poles in Eq.~(9), namely the main eigenvalues, including a possible pole at zero. The residues, which are the spectral weights, double.
+
+Harary and Schwenk \cite[Theorem~1.2 and Eq.~(12)]{hararyschwenk} give the walk-moment characterization in terms of eigenvectors and their squared inner products with the all-ones vector.
+
+Even equality of all the rooted walk counts cannot recover the cover. The graphs $C_8$ and $C_4\sqcup C_4$ are both $2$-regular on eight vertices, so every vertex has $2^j$ walks of length $j$. But the canonical double cover of a bipartite graph consists of two copies of that graph (choose opposite layer indices on the two sides of its bipartition to form each copy). Hence these covers have respectively two and four components.
+
+\noindent\textbf{Proof coverage.} In the \href{https://github.com/the-omega-institute/trureturing/blob/cb5520f13afeec01583f5fb76b97f0e1d0cd7e34/D5/S3/Combinatorics/SpectralGraph/CollinsScirihaMainSpectrum.lean}{Lean source}, \texttt{main\_cover\_iff} proves the base--cover mainness equivalence and \texttt{result} proves invariance of mainness under isomorphism of the covers. The predicate \texttt{IsMain} uses nonzero coordinate sum. The projection identities, common relabelling and walk-moment argument are written proofs. An accompanying finite check compares rooted and total walk counts on small graphs and their covers.
+
+\begin{thebibliography}{9}
+\bibitem{preprint} L. Collins and I. Sciriha, \emph{On the walks and bipartite double coverings of graphs with the same main eigenspace}, arXiv:1906.05790v1 (2019). \url{https://arxiv.org/abs/1906.05790v1}.
+\bibitem{journal} I. Sciriha and L. Collins, \emph{The walks and CDC of graphs with the same main eigenspace}, Discussiones Mathematicae Graph Theory \textbf{43} (2023), 507--532. \href{https://doi.org/10.7151/dmgt.2386}{DOI: 10.7151/dmgt.2386}.
+\bibitem{teranishi} Y. Teranishi, \emph{Main eigenvalues of a graph}, Linear and Multilinear Algebra \textbf{49} (2001), 289--303. \url{https://doi.org/10.1080/03081080108818702}.
+\bibitem{yanwang} Z. Yan and W. Wang, \emph{Disproof of a conjecture on the main spectrum of generalized Bethe trees}, arXiv:2201.01101v1 (2022). \url{https://arxiv.org/abs/2201.01101v1}.
+\bibitem{liusiemons} F. Liu and J. Siemons, \emph{Unlocking the walk matrix of a graph}, arXiv:1911.00062v1 (2019). \url{https://arxiv.org/abs/1911.00062v1}.
+\bibitem{cvetkovic} D. M. Cvetkovi\'c, \emph{The main part of the spectrum, divisors and switching of graphs}, Publ. Inst. Math. (Beograd) (N.S.) \textbf{23(37)} (1978), 31--38. \url{https://geodesic.mathdoc.fr/item/PIM_1978_N_S_23_37_a5/}.
+\bibitem{hararyschwenk} F. Harary and A. J. Schwenk, \emph{The spectral approach to determining the number of walks in a graph}, Pacific J. Math. \textbf{80} (1979), 443--449. \url{https://doi.org/10.2140/pjm.1979.80.443}.
+\bibitem{collinstalk} L. Collins, \emph{The CDC of a graph}, GCGN, University of Malta, 30 March 2023, abstract booklet, p.~3. \href{https://www.um.edu.mt/media/um/docs/events/gcgn2023/AbstractBooklet.pdf}{Conference booklet}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
