@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24586892",
     "current_version": 3,
     "doi": "10.5281/zenodo.24586893",
+    "kind": "note",
     "lean_source": {
       "revision": "cb5520f13afeec01583f5fb76b97f0e1d0cd7e34",
       "url": "https://github.com/the-omega-institute/trureturing/blob/cb5520f13afeec01583f5fb76b97f0e1d0cd7e34/D5/S3/Combinatorics/SpectralGraph/CollinsScirihaMainSpectrum.lean"
@@ -55,10 +56,12 @@
     "title": "Collins and Sciriha's main-spectrum question for canonical double covers: A direct proof and a common relabelling",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T15:18:52.075779158Z",
         "revision": "3",
-        "version": 3
+        "version": 3,
+        "version_label": null
       }
     ],
     "work": "collins-sciriha-main-spectrum-double-cover"
