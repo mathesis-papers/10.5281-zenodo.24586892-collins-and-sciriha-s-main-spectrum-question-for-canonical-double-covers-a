@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "collins-sciriha-main-spectrum-double-cover",
-  "version": 3,
-  "repository_url": "https://github.com/mathesis-papers/collins-sciriha-main-spectrum-double-cover",
-  "site_url": "https://papers.trureturing.org/collins-sciriha-main-spectrum-double-cover/",
   "doi": "10.5281/zenodo.24586893",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/collins-sciriha-main-spectrum-double-cover",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/collins-sciriha-main-spectrum-double-cover/",
   "slides": [],
-  "visualizations": []
+  "version": 3,
+  "visualizations": [],
+  "work": "collins-sciriha-main-spectrum-double-cover"
 }
